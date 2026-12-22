@@ -1,121 +1,278 @@
 .page {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  background: #f8f7f4;
+  flex: 1;
+  min-height: 0;
+  background: var(--page-background);
   color: #20231f;
 }
 
-.header {
+.hero {
+  position: relative;
   display: flex;
-  min-height: 76px;
+  min-height: 310px;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(1.25rem, 6vw, 5rem);
-  border-bottom: 1px solid #e8e6df;
-  background: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgb(255 255 255 / 54%), transparent 37%),
+    linear-gradient(112deg, #e6ede2 0%, #edf0e7 55%, #e9eee5 100%);
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.heroInner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 3rem, 1200px);
+  margin: 0 auto;
+  padding: 4rem 0;
 }
 
-.brandMark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: 0.65rem;
-  background: #315c47;
-  color: #fff;
-}
-
-.headerNote {
-  color: #667067;
-  font-size: 0.875rem;
-}
-
-.main {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  padding: 4rem 1.25rem;
-}
-
-.welcome {
-  width: min(100%, 680px);
-  text-align: center;
-}
-
-.eyebrow {
-  margin-bottom: 1.25rem;
+.eyebrow,
+.sectionEyebrow {
   color: #52735e;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 750;
   letter-spacing: 0.14em;
 }
 
-.welcome h1 {
-  margin: 0 auto;
-  max-width: 620px;
-  font-size: clamp(2.75rem, 8vw, 5rem);
+.hero h1 {
+  max-width: 670px;
+  margin-top: 1rem;
+  font-size: clamp(2.7rem, 6vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.065em;
   line-height: 1.02;
   text-wrap: balance;
 }
 
-.description {
-  max-width: 450px;
-  margin: 1.5rem auto 0;
-  color: #626860;
-  font-size: 1.1rem;
+.heroCopy {
+  max-width: 440px;
+  margin-top: 1.15rem;
+  color: #606b60;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
-.status {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid #cdd9cc;
-  border-radius: 999px;
-  background: #edf3eb;
-  color: #315c47;
-  font-size: 0.875rem;
-  font-weight: 600;
+.heroAccent {
+  position: absolute;
+  z-index: 0;
+  right: max(5vw, calc((100vw - 1200px) / 2));
+  bottom: -1rem;
+  display: grid;
+  width: clamp(130px, 20vw, 230px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(49 92 71 / 10%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 23%);
+  color: #8ba08a;
+  pointer-events: none;
+  transform: rotate(-8deg);
 }
 
-.footer {
+.heroAccent svg {
+  width: 55%;
+}
+
+.collection {
+  width: min(100% - 3rem, 1200px);
+  margin: 0 auto;
+  padding: 4rem 0 5rem;
+}
+
+.sectionHeading {
   display: flex;
+  align-items: end;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem clamp(1.25rem, 6vw, 5rem);
-  border-top: 1px solid #e8e6df;
-  color: #667067;
+  margin-bottom: 1.5rem;
+}
+
+.sectionHeading h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.productCount {
+  padding-bottom: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) auto;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filterField {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+}
+
+.filterLabel {
+  color: #606b60;
   font-size: 0.8rem;
+  font-weight: 650;
 }
 
-.footer p {
-  margin: 0;
+.searchInput,
+.categorySelect {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #d9ddd5;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #20231f;
+  font: inherit;
+  font-size: 0.9rem;
 }
 
-@media (max-width: 520px) {
-  .header {
-    min-height: 68px;
+.categorySelect {
+  cursor: pointer;
+}
+
+.searchInput:focus-visible,
+.categorySelect:focus-visible,
+.clearFiltersButton:focus-visible {
+  outline: 3px solid #8ba08a;
+  outline-offset: 2px;
+}
+
+.clearFiltersButton {
+  min-height: 48px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid #cdd9cc;
+  border-radius: 999px;
+  background: #fff;
+  color: #315c47;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.clearFiltersButton:hover {
+  background: #edf3eb;
+}
+
+.messagePanel {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px solid #e8e6df;
+  border-radius: 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.messageIcon,
+.emptyIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7eee9;
+  color: #96604a;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.emptyIcon {
+  background: #edf3eb;
+  color: #52735e;
+}
+
+.emptyIcon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.messagePanel h3 {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+}
+
+.messagePanel p {
+  max-width: 440px;
+  margin-top: 0.5rem;
+  color: #697068;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.messagePanel .clearFiltersButton {
+  margin-top: 1.25rem;
+}
+
+.retryButton {
+  min-height: 48px;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #315c47;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.retryButton:hover {
+  background: #264b39;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 330px;
   }
 
-  .headerNote {
-    font-size: 0.75rem;
+  .heroInner,
+  .collection {
+    width: min(100% - 2rem, 1200px);
   }
 
-  .footer {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .heroInner {
+    padding: 3.5rem 0;
   }
+
+  .heroAccent {
+    right: -2rem;
+    bottom: -1.5rem;
+    width: 150px;
+    opacity: 0.7;
+  }
+
+  .collection {
+    padding: 3rem 0;
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clearFiltersButton {
+    justify-self: start;
+  }
+
 }

@@ -1,0 +1,175 @@
+.item {
+  display: grid;
+  grid-template-columns: minmax(140px, 190px) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #e8e6df;
+}
+
+.image {
+  align-self: start;
+  overflow: hidden;
+  border-radius: 0.6rem;
+}
+
+.details {
+  min-width: 0;
+  min-width: 0;
+  padding: 0.1rem 0;
+}
+
+.category {
+  margin: 0;
+  color: #52735e;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.name {
+  overflow-wrap: anywhere;
+  margin: 0.45rem 0 0;
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.name a:hover {
+  color: #315c47;
+}
+
+.unitPrice {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.unitPrice span {
+  color: #697068;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.stockAvailable,
+.stockWarning {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+}
+
+.stockAvailable {
+  width: fit-content;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  background: #edf3eb;
+  color: #315c47;
+  font-weight: 650;
+}
+
+.stockWarning {
+  color: #874b3e;
+  line-height: 1.5;
+}
+
+.itemFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.quantityControls {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  border: 1px solid #dce1d8;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+.quantityControls button {
+  width: 42px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: #315c47;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.quantityControls button:disabled {
+  color: #adb4ab;
+  cursor: not-allowed;
+}
+
+.quantityControls span {
+  min-width: 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.subtotal {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.removeButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: #697068;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+
+.removeButton:hover {
+  color: #9a5146;
+}
+
+.unavailable .name {
+  max-width: 28rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+@media (max-width: 560px) {
+  .item {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1rem 0;
+  }
+
+  .name {
+    font-size: 0.98rem;
+  }
+
+  .itemFooter {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .removeButton {
+    margin-top: 0.4rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .item {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}

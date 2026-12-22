@@ -1,0 +1,73 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skeletonCard {
+  overflow: hidden;
+  border: 1px solid #e8e6df;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.skeletonImage {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(100deg, #ecece6 25%, #f6f6f1 45%, #ecece6 65%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonContent {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.25rem;
+}
+
+.skeletonLine,
+.skeletonTitle,
+.skeletonPrice {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #eeeee9;
+}
+
+.skeletonLine {
+  width: 42%;
+}
+
+.skeletonTitle {
+  width: 75%;
+  height: 1.2rem;
+}
+
+.skeletonPrice {
+  width: 35%;
+  height: 1rem;
+  margin-top: 0.3rem;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonImage {
+    animation: none;
+  }
+}
