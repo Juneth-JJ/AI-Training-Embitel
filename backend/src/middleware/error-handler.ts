@@ -38,7 +38,7 @@ export const errorHandler: ErrorRequestHandler = (
     error.code === 11000
   ) {
     response.status(409).json({
-      error: { message: "A product with conflicting data already exists." },
+      error: { message: "A record with conflicting data already exists." },
     });
     return;
   }
@@ -57,7 +57,7 @@ export const errorHandler: ErrorRequestHandler = (
     error instanceof mongoose.Error.ValidationError ||
     error instanceof mongoose.Error.CastError
   ) {
-    response.status(400).json({ error: { message: "Invalid product data." } });
+    response.status(400).json({ error: { message: "Invalid request data." } });
     return;
   }
 

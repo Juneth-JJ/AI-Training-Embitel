@@ -21,6 +21,7 @@ export function validateRequest(
       return;
     }
 
+    Object.assign(request[source], result.data);
     next();
   };
 }
